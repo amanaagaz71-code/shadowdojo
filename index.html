@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SHADOW DOJO — by Aagaz Brothers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-void: #07090f;
+      --bg-panel: #101624;
+      --bg-card: #161f33;
+      --gold: #fbbf24;
+      --gold-dark: #b45309;
+      --steel: #38bdf8;
+      --steel-dark: #0369a1;
+      --crimson: #ef4444;
+      --blue-blood: #00f0ff;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-main);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= SCREEN 0: CINEMATIC SPLASH POP ================= */
+    #screen-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 42%, #1e1b4b 0%, #090d16 58%, #04060b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .splash-rings {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 191, 36, 0.14);
+      box-shadow: 0 0 90px rgba(251, 191, 36, 0.12), inset 0 0 60px rgba(56, 189, 248, 0.08);
+      animation: pulseRing 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .splash-katana-slash {
+      width: 260px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #fbbf24, #ffffff, #38bdf8, transparent);
+      border-radius: 99px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px #fbbf24;
+      animation: slashPop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slashPop {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .game-title-hero {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #ffffff 0%, #fde68a 52%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(245, 158, 11, 0.45));
+      animation: titleRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes titleRise {
+      0% { transform: translateY(24px) scale(0.9); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .aagaz-pop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(239, 68, 68, 0.22));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.28);
+      animation: badgePop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .splash-subtitle {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 460px;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-enter-dojo {
+      margin-top: 28px;
+      padding: 16px 46px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #090d16;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border: 2px solid #fef08a;
+      border-radius: 16px;
+      box-shadow: 0 6px 0 #92400e, 0 12px 30px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-enter-dojo:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #92400e, 0 6px 16px rgba(245, 158, 11, 0.4);
+    }
+
+    /* ================= SCREEN 1: AUTH & PASSKEY GATE ================= */
+    #screen-auth {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at top, #172038 0%, #07090f 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(16, 22, 36, 0.96);
+      border: 1.5px solid rgba(251, 191, 36, 0.3);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .auth-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: #090d16;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      padding: 8px 4px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      color: #090d16;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      background: #090d16;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+    }
+
+    .passkey-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-hint {
+      font-size: 0.75rem;
+      margin-top: 4px;
+      min-height: 16px;
+      font-weight: 600;
+    }
+
+    .btn-primary-chunky {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      box-shadow: 0 4px 0 #065f46;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .btn-primary-chunky:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #065f46;
+    }
+
+    .btn-guest-link {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* SCREENSHOT BACKUP VAULT CARD */
+    .vault-card {
+      background: linear-gradient(145deg, #1e1b4b, #0f172a);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.25);
+    }
+
+    .vault-warn {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .vault-grid {
+      display: grid;
+      gap: 8px;
+      background: #07090f;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .vault-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding-bottom: 6px;
+    }
+
+    .vault-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .vault-val {
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* ================= SCREEN 2: SUPREME CHUNKY DOJO LOBBY ================= */
+    #screen-lobby {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, #162647 0%, #0b1324 65%, #060a14 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 14px;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .lobby-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 0 #090d16;
+    }
+
+    .avatar-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #1e3a8a);
+      border: 2px solid #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-id {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .rank-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .xp-bar-wrap {
+      width: 110px;
+      height: 7px;
+      background: #07090f;
+      border-radius: 99px;
+      margin-top: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      transition: width 0.4s ease;
+    }
+
+    .lobby-brand-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lobby-logo {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 3.2vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-shadow: 0 3px 0 #1e293b, 0 0 20px rgba(251, 191, 36, 0.4);
+      line-height: 1;
+    }
+
+    .lobby-aagaz-pop {
+      margin-top: 3px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b45309, #dc2626);
+      border: 1px solid #fde047;
+      color: #fef08a;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+      animation: badgePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .currency-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .curr-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 #090d16;
+    }
+
+    .curr-gold { border-color: rgba(251, 191, 36, 0.5); color: #fde047; }
+    .curr-steel { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+
+    .btn-icon-gear {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: #1e293b;
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #090d16;
+    }
+
+    /* Main Middle Area: Left Dock | Center Stage | Right Dock */
+    .lobby-middle {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 118px 1fr 132px;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      min-height: 0;
+    }
+
+    .dock-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 8;
+    }
+
+    .chunky-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 9px 6px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.18);
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      box-shadow: 0 4px 0 #060911;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .chunky-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #060911;
+    }
+
+    .tile-icon { font-size: 1.45rem; line-height: 1; }
+    .tile-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+
+    /* Mode Specific Chunky Colors (Supreme Duelist Inspired) */
+    .tile-campaign {
+      background: linear-gradient(180deg, #0284c7 0%, #1d4ed8 100%);
+      border-color: #7dd3fc;
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+    .tile-boss {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      border-color: #fca5a5;
+      box-shadow: 0 5px 0 #450a0a;
+    }
+    .tile-survival {
+      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+      border-color: #fde047;
+      box-shadow: 0 5px 0 #451a03;
+    }
+    .tile-rank {
+      background: linear-gradient(180deg, #059669 0%, #065f46 100%);
+      border-color: #6ee7b7;
+      box-shadow: 0 5px 0 #022c22;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 2px solid #fff;
+      animation: bounceDot 1s infinite;
+    }
+
+    @keyframes bounceDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    /* Center Interactive Hero Stage */
+    .center-stage {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lobby-stage-canvas {
+      width: 100%;
+      height: 100%;
+      max-height: 330px;
+      cursor: pointer;
+    }
+
+    .cp-pill {
+      position: absolute;
+      bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(9, 13, 22, 0.88);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fde68a;
+      pointer-events: none;
+    }
+
+    /* Lobby Bottom Strip */
+    .lobby-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .equipped-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-quick-fight {
+      padding: 10px 26px;
+      border-radius: 14px;
+      border: 2px solid #fef08a;
+      background: linear-gradient(180deg, #facc15 0%, #ea580c 100%);
+      box-shadow: 0 4px 0 #7c2d12;
+      color: #090d16;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    /* ================= MODALS (ARMORY, CAMPAIGN, RANKINGS, SETTINGS) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 6, 12, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      background: #101624;
+      border: 2px solid rgba(251, 191, 36, 0.35);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #090d16;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .modal-head h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .btn-close-modal {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Armory Grid */
+    .weapon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .weapon-card {
+      background: #161f33;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .weapon-card.equipped {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    }
+
+    .weapon-card.locked {
+      opacity: 0.78;
+    }
+
+    .weapon-art {
+      height: 58px;
+      background: #090d16;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .weapon-title {
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .weapon-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .weapon-stats {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(9, 13, 22, 0.65);
+      padding: 6px 8px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .btn-wep {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .btn-wep-buy { background: linear-gradient(180deg, #fbbf24, #d97706); color: #090d16; }
+    .btn-wep-equip { background: #334155; color: #fff; }
+    .btn-wep-equipped { background: #059669; color: #fff; }
+    .btn-wep-upg { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #090d16; margin-top: 4px; }
+    .btn-wep:disabled 
