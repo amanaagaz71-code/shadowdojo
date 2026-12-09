@@ -9,23 +9,16 @@
   <style>
     :root { --bg: #07090f; --panel: #101624; --card: #161f33; --gold: #fbbf24; --steel: #38bdf8; }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font-family: 'Outfit', sans-serif; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: #f8fafc; }
+    html, body { width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: var(--bg); color: #f8fafc; }
     .hidden { display: none !important; }
-
-    #screen-splash {
-      position: fixed; inset: 0; z-index: 100;
-      background: radial-gradient(circle at 50% 42%, #1e1b4b 0%, #090d16 60%, #04060b 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
-    }
+    #screen-splash { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 100; background: radial-gradient(circle at 50% 42%, #1e1b4b 0%, #090d16 60%, #04060b 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
     .splash-slash { width: 240px; height: 4px; margin-bottom: 14px; border-radius: 99px; background: linear-gradient(90deg, transparent, #fbbf24, #fff, #38bdf8, transparent); box-shadow: 0 0 22px #fbbf24; }
     .hero-title { font-family: 'Cinzel', serif; font-size: clamp(2.4rem, 8vw, 4.6rem); font-weight: 900; letter-spacing: 0.08em; background: linear-gradient(180deg, #fff 0%, #fde68a 52%, #d97706 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 22px rgba(245,158,11,0.45)); }
-    .aagaz-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 16px; border-radius: 999px; background: linear-gradient(135deg, rgba(251,191,36,0.22), rgba(239,68,68,0.24)); border: 1.5px solid rgba(251,191,36,0.75); color: #fde68a; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 0 20px rgba(251,191,36,0.3); animation: popIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-    @keyframes popIn { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .aagaz-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 16px; border-radius: 999px; background: linear-gradient(135deg, rgba(251,191,36,0.22), rgba(239,68,68,0.24)); border: 1.5px solid rgba(251,191,36,0.75); color: #fde68a; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 0 20px rgba(251,191,36,0.3); }
     .splash-sub { margin-top: 16px; color: #94a3b8; font-size: 0.92rem; max-width: 440px; }
     .btn-enter { margin-top: 26px; padding: 15px 44px; font-size: 1.1rem; font-weight: 900; letter-spacing: 0.12em; color: #090d16; background: linear-gradient(180deg, #fde047, #f59e0b); border: 2px solid #fef08a; border-radius: 16px; box-shadow: 0 6px 0 #92400e, 0 12px 28px rgba(245,158,11,0.45); cursor: pointer; }
     .btn-enter:active { transform: translateY(4px); box-shadow: 0 2px 0 #92400e; }
-
-    #screen-auth { position: fixed; inset: 0; z-index: 90; background: radial-gradient(circle at top, #172038 0%, #07090f 75%); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    #screen-auth { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 90; background: radial-gradient(circle at top, #172038 0%, #07090f 75%); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
     .auth-box { width: 100%; max-width: 430px; background: rgba(16,22,36,0.97); border: 1.5px solid rgba(251,191,36,0.35); border-radius: 22px; padding: 20px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.8); }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; background: #090d16; padding: 5px; border-radius: 12px; margin: 14px 0; }
     .auth-tab { padding: 8px 4px; border: none; border-radius: 9px; background: transparent; color: #94a3b8; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
@@ -38,17 +31,14 @@
     .btn-mini { padding: 0 12px; border-radius: 11px; border: 1px solid rgba(56,189,248,0.45); background: rgba(56,189,248,0.16); color: #7dd3fc; font-weight: 800; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
     .hint { font-size: 0.75rem; min-height: 18px; margin-bottom: 6px; font-weight: 700; }
     .btn-green { width: 100%; padding: 13px; border: none; border-radius: 13px; background: linear-gradient(180deg, #34d399, #059669); box-shadow: 0 4px 0 #065f46; color: #fff; font-size: 0.96rem; font-weight: 900; letter-spacing: 0.05em; cursor: pointer; }
-    .btn-green:active { transform: translateY(3px); box-shadow: 0 1px 0 #065f46; }
     .btn-guest { display: block; width: 100%; margin-top: 12px; background: none; border: none; color: #94a3b8; font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
-
     .vault-card { background: linear-gradient(145deg, #1e1b4b, #0f172a); border: 2px solid var(--gold); border-radius: 16px; padding: 15px; text-align: center; }
     .vault-warn { background: rgba(239,68,68,0.22); border: 1px solid rgba(239,68,68,0.65); color: #fca5a5; font-size: 0.78rem; font-weight: 800; padding: 8px; border-radius: 10px; margin-bottom: 11px; }
     .vault-grid { display: grid; gap: 8px; background: #07090f; padding: 12px; border-radius: 12px; margin-bottom: 12px; }
     .vault-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; }
     .vault-item:last-child { border-bottom: none; padding-bottom: 0; }
     .vault-val { font-family: monospace; font-size: 1rem; font-weight: 900; color: var(--gold); letter-spacing: 0.08em; user-select: text; -webkit-user-select: text; }
-
-    #screen-lobby { position: fixed; inset: 0; background: radial-gradient(circle at 50% 48%, #162647 0%, #0b1324 65%, #060a14 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; overflow: hidden; }
+    #screen-lobby { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 50; background: radial-gradient(circle at 50% 48%, #162647 0%, #0b1324 65%, #060a14 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; overflow: hidden; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; z-index: 10; }
     .prof-pill { display: flex; align-items: center; gap: 8px; background: rgba(15,23,42,0.92); border: 1.5px solid rgba(56,189,248,0.45); border-radius: 13px; padding: 5px 10px; }
     .rank-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(251,191,36,0.2); color: var(--gold); border: 1px solid rgba(251,191,36,0.45); }
@@ -58,7 +48,6 @@
     .curr-bar { display: flex; align-items: center; gap: 6px; }
     .cpill { background: rgba(15,23,42,0.92); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 11px; padding: 5px 9px; font-weight: 900; font-size: 0.82rem; }
     .btn-gear { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.2); background: #1e293b; color: #fff; font-size: 1rem; cursor: pointer; }
-
     .lobby-mid { flex: 1; display: grid; grid-template-columns: 84px 1fr 88px; align-items: center; gap: 6px; min-height: 0; }
     .dock { display: flex; flex-direction: column; gap: 8px; z-index: 8; }
     .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-radius: 13px; border: 1.5px solid rgba(255,255,255,0.2); background: linear-gradient(180deg, #1e293b, #0f172a); box-shadow: 0 4px 0 #060911; color: #fff; cursor: pointer; }
@@ -70,22 +59,18 @@
     .t-surv { background: linear-gradient(180deg, #d97706, #92400e); border-color: #fde047; box-shadow: 0 4px 0 #451a03; }
     .t-rank { background: linear-gradient(180deg, #059669, #065f46); border-color: #6ee7b7; box-shadow: 0 4px 0 #022c22; }
     .dot { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: #ef4444; border: 2px solid #fff; }
-
     .stage { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     #lobby-canvas { width: 100%; height: 100%; max-height: 320px; cursor: pointer; }
     .cp-tag { position: absolute; bottom: 4px; padding: 4px 12px; border-radius: 99px; background: rgba(9,13,22,0.9); border: 1px solid rgba(251,191,36,0.45); font-size: 0.7rem; font-weight: 800; color: #fde68a; pointer-events: none; }
-
     .botbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 10; }
     .eq-box { background: rgba(15,23,42,0.92); border: 1.5px solid rgba(255,255,255,0.14); padding: 6px 10px; border-radius: 11px; font-size: 0.74rem; font-weight: 700; }
     .btn-fight { padding: 10px 20px; border-radius: 13px; border: 2px solid #fef08a; background: linear-gradient(180deg, #facc15, #ea580c); box-shadow: 0 4px 0 #7c2d12; color: #090d16; font-weight: 900; font-size: 0.88rem; letter-spacing: 0.06em; cursor: pointer; }
-
     .backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(4,6,12,0.86); display: flex; align-items: center; justify-content: center; padding: 12px; }
     .mcard { width: 100%; max-width: 680px; max-height: 86vh; background: var(--panel); border: 2px solid rgba(251,191,36,0.38); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; }
     .mhead { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #090d16; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .mhead h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--gold); }
     .btn-x { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(239,68,68,0.5); background: rgba(239,68,68,0.2); color: #fca5a5; font-weight: 900; cursor: pointer; }
     .mbody { padding: 14px; overflow-y: auto; flex: 1; }
-
     .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
     .wcard { background: var(--card); border: 2px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
     .wcard.eq { border-color: var(--gold); }
@@ -95,15 +80,13 @@
     .bw-act { background: #059669; color: #fff; }
     .bw-upg { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #090d16; margin-top: 4px; }
     .bw:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
     .lcard { background: var(--card); border: 1.5px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 9px; text-align: center; cursor: pointer; }
     .lcard.boss { border-color: rgba(239,68,68,0.7); background: #26121b; }
     .lcard.lock { opacity: 0.42; cursor: not-allowed; }
     .rrow { display: grid; grid-template-columns: 42px 1fr 75px 80px; align-items: center; padding: 8px 10px; background: var(--card); border-radius: 10px; margin-bottom: 6px; font-size: 0.82rem; }
     .rrow.me { border: 1.5px solid var(--gold); background: rgba(251,191,36,0.14); }
-
-    #screen-arena { position: fixed; inset: 0; z-index: 60; background: #05070c; overflow: hidden; }
+    #screen-arena { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 60; background: #05070c; overflow: hidden; }
     #arena-canvas { width: 100%; height: 100%; display: block; }
     .ahud { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 65; }
     .fhud { width: 35%; max-width: 260px; background: rgba(9,13,22,0.85); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 11px; padding: 6px 9px; }
@@ -115,7 +98,6 @@
     .btn-alobby { padding: 6px 12px; border-radius: 10px; border: 1.5px solid rgba(251,191,36,0.65); background: rgba(15,23,42,0.92); color: #fde047; font-weight: 900; font-size: 0.72rem; cursor: pointer; }
     .wbadge { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(9,13,22,0.88); border: 1px solid rgba(255,255,255,0.15); }
     #surv-banner { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 68; background: rgba(15,23,42,0.96); border: 2px solid var(--gold); border-radius: 13px; padding: 7px 14px; display: flex; align-items: center; gap: 10px; }
-
     .tctrl { position: fixed; inset: 0; pointer-events: none; z-index: 64; }
     .joy-zone { position: absolute; bottom: 18px; left: 16px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.2); pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; }
     .joy-knob { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #38bdf8, #0284c7); border: 2px solid #bae6fd; pointer-events: none; }
@@ -130,14 +112,14 @@
   </style>
 </head>
 <body>
-  <div id="toast" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
 
   <section id="screen-splash">
     <div class="splash-slash"></div>
     <h1 class="hero-title">SHADOW DOJO</h1>
     <div class="aagaz-badge">⚔️ by AAGAZ BROTHERS</div>
     <p class="splash-sub">Master 9 Legendary Indian &amp; Shinobi Weapons • Forge Shadow Steel • Conquer Global Rankings</p>
-    <button class="btn-enter" onclick="enterFromSplash()">ENTER DOJO</button>
+    <button class="btn-enter" id="btn-enter-dojo" onclick="enterFromSplash()">ENTER DOJO</button>
   </section>
 
   <section id="screen-auth" class="hidden">
@@ -146,14 +128,12 @@
         <h2 style="font-family:'Cinzel',serif; color:var(--gold); font-size:1.45rem;">SHADOW DOJO</h2>
         <div class="aagaz-badge" style="font-size:0.62rem; padding:3px 11px;">by AAGAZ BROTHERS</div>
       </div>
-
       <div id="auth-forms">
         <div class="auth-tabs">
           <button class="auth-tab active" id="tab-signup" onclick="switchTab('signup')">NEW FIGHTER</button>
           <button class="auth-tab" id="tab-login" onclick="switchTab('login')">LOGIN</button>
           <button class="auth-tab" id="tab-recover" onclick="switchTab('recover')">PASSKEY RESET</button>
         </div>
-
         <form id="form-signup" onsubmit="handleSignUp(event)">
           <div class="fg"><label class="fl"><span>Unique Fighter ID</span><span id="id-tag" style="color:#94a3b8;">3–14 chars</span></label><input type="text" id="su-id" class="fi" placeholder="e.g. AadibBlaze" maxlength="14" oninput="checkIdLive()" required /></div>
           <div class="fg"><label class="fl"><span>6-Digit Password</span><span style="color:#fbbf24;">Strictly 6 Digits</span></label><input type="password" id="su-pass" class="fi" inputmode="numeric" maxlength="6" placeholder="e.g. 786420" required /></div>
@@ -161,14 +141,12 @@
           <div class="hint" id="su-hint"></div>
           <button type="submit" class="btn-green">CREATE FIGHTER ACCOUNT</button>
         </form>
-
         <form id="form-login" class="hidden" onsubmit="handleLogin(event)">
           <div class="fg"><label class="fl"><span>Fighter ID</span></label><input type="text" id="li-id" class="fi" placeholder="Your Fighter ID" required /></div>
           <div class="fg"><label class="fl"><span>6-Digit Password</span></label><input type="password" id="li-pass" class="fi" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" required /></div>
           <div class="hint" id="li-hint"></div>
           <button type="submit" class="btn-green">LOGIN TO DOJO</button>
         </form>
-
         <form id="form-recover" class="hidden" onsubmit="handleRecover(event)">
           <div class="fg"><label class="fl"><span>Fighter ID</span></label><input type="text" id="rc-id" class="fi" placeholder="Your Fighter ID" required /></div>
           <div class="fg"><label class="fl"><span>8-Char Passkey</span></label><input type="text" id="rc-pk" class="fi" maxlength="8" placeholder="8-char Passkey" style="text-transform:uppercase; font-family:monospace;" required /></div>
@@ -178,12 +156,19 @@
         </form>
         <button type="button" class="btn-guest" onclick="playAsGuest()">Play Offline Practice (Without Global Ranking)</button>
       </div>
-
       <div id="vault-view" class="vault-card hidden">
         <div class="vault-warn">📸 SCREENSHOT KAR KE RAKH LO!<br/>Yeh ID, Password aur Passkey aage login aur recovery mein kaam aayegi.</div>
         <div class="vault-grid">
-          <div
-              <section id="screen-lobby" class="hidden">
+          <div class="vault-item"><span style="color:#94a3b8;">FIGHTER ID</span><span class="vault-val" id="v-id">-</span></div>
+          <div class="vault-item"><span style="color:#94a3b8;">6-DIGIT PASSWORD</span><span class="vault-val" id="v-pass">-</span></div>
+          <div class="vault-item"><span style="color:#94a3b8;">8-CHAR PASSKEY</span><span class="vault-val" id="v-pk">-</span></div>
+        </div>
+        <button class="btn-green" onclick="enterLobby()">✅ SCREENSHOT DONE — ENTER LOBBY</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-lobby" class="hidden">
     <div class="topbar">
       <div class="prof-pill">
         <span style="font-size:1.3rem;">🥷</span>
@@ -199,7 +184,6 @@
         <button class="btn-gear" onclick="openModal('modal-settings')">⚙️</button>
       </div>
     </div>
-
     <div class="lobby-mid">
       <div class="dock">
         <button class="tile" onclick="openModal('modal-armory')"><span class="tile-ic">⚔️</span><span class="tile-lb">Armory (9)</span></button>
@@ -218,7 +202,6 @@
         <button class="tile t-rank" onclick="openModal('modal-rankings')"><span class="tile-ic">🏆</span><span class="tile-lb">Rankings</span></button>
       </div>
     </div>
-
     <div class="botbar">
       <div class="eq-box">Weapon: <strong id="hud-wep" style="color:var(--gold);">Bamboo Bo Staff</strong> <span id="hud-wlvl" style="color:var(--steel);">Lv.1</span></div>
       <button class="btn-fight" onclick="startCampaignLevel(Math.min(15, state.campaign_cleared + 1))">⚔️ FIGHT LVL <span id="hud-nlvl">1</span></button>
@@ -231,21 +214,192 @@
   <div id="modal-rankings" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>🏆 WORLDWIDE DOJO RANKINGS</h3><button class="btn-x" onclick="closeModal('modal-rankings')">✕</button></div><div class="mbody"><div id="rank-list">Loading...</div><div id="my-rank" style="margin-top:8px; padding:9px; border-radius:10px; background:#090d16; border:1px solid var(--gold); font-size:0.8rem; font-weight:800;"></div></div></div></div>
   <div id="modal-missions" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>📜 DOJO MISSIONS</h3><button class="btn-x" onclick="closeModal('modal-missions')">✕</button></div><div class="mbody" id="mission-list"></div></div></div>
   <div id="modal-skins" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>🎭 AURA SKINS</h3><button class="btn-x" onclick="closeModal('modal-skins')">✕</button></div><div class="mbody" id="skin-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:8px;"></div></div></div>
-
-  <div id="modal-settings" class="backdrop hidden">
-    <div class="mcard" style="max-width:400px;">
-      <div class="mhead"><h3>⚙️ SETTINGS</h3><button class="btn-x" onclick="closeModal('modal-settings')">✕</button></div>
-      <div class="mbody" style="display:flex; flex-direction:column; gap:10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:11px; border-radius:11px;"><span>🔊 Sound Effects</span><button id="btn-sfx" class="btn-mini" onclick="toggleAudio('sfx')">ON</button></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:11px; border-radius:11px;"><span>🎵 Dojo Music</span><button id="btn-bgm" class="btn-mini" onclick="toggleAudio('bgm')">ON</button></div>
-        <div style="background:var(--card); padding:11px; border-radius:11px; font-size:0.78rem;"><div><strong>ID:</strong> <span id="set-id">-</span></div><div><strong>Sync:</strong> <span id="set-sync">-</span></div></div>
-        <button class="bw bw-eq" style="padding:11px;" onclick="logoutAcc()">🚪 LOGOUT</button>
-        <button class="bw" style="padding:11px; background:#991b1b; color:#fff;" onclick="deleteAcc()">🗑️ DELETE ACCOUNT PERMANENTLY</button>
-      </div>
-    </div>
-  </div>
+  <div id="modal-settings" class="backdrop hidden"><div class="mcard" style="max-width:400px;"><div class="mhead"><h3>⚙️ SETTINGS</h3><button class="btn-x" onclick="closeModal('modal-settings')">✕</button></div><div class="mbody" style="display:flex; flex-direction:column; gap:10px;"><div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:11px; border-radius:11px;"><span>🔊 Sound Effects</span><button id="btn-sfx" class="btn-mini" onclick="toggleAudio('sfx')">ON</button></div><div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:11px; border-radius:11px;"><span>🎵 Dojo Music</span><button id="btn-bgm" class="btn-mini" onclick="toggleAudio('bgm')">ON</button></div><div style="background:var(--card); padding:11px; border-radius:11px; font-size:0.78rem;"><div><strong>ID:</strong> <span id="set-id">-</span></div><div><strong>Sync:</strong> <span id="set-sync">-</span></div></div><button class="bw bw-eq" style="padding:11px;" onclick="logoutAcc()">🚪 LOGOUT</button><button class="bw" style="padding:11px; background:#991b1b; color:#fff;" onclick="deleteAcc()">🗑️ DELETE ACCOUNT PERMANENTLY</button></div></div></div>
 
   <section id="screen-arena" class="hidden">
+    <canvas id="arena-canvas"></canvas>
+    <div class="ahud">
+      <div class="fhud"><div class="hrow"><span id="ap-name" style="color:#7dd3fc;">Player</span><span id="ap-hptxt">100/100</span></div><div class="hptrack"><div class="hpp" id="ap-hp"></div></div><div style="font-size:0.65rem; color:#fbbf24; margin-top:2px;" id="ap-combo"></div></div>
+      <div class="acenter"><button class="btn-alobby" onclick="openPause()">⏸ / 🏠 LOBBY</button><div class="wbadge" id="awave-txt">LEVEL 1</div></div>
+      <div class="fhud"><div class="hrow"><span id="ae-name" style="color:#fca5a5;">Enemy</span><span id="ae-hptxt">100/100</span></div><div class="hptrack"><div class="hpe" id="ae-hp"></div></div></div>
+    </div>
+    <div id="surv-banner" class="hidden"><span style="font-size:0.76rem; font-weight:800; color:#fde047;" id="surv-msg">Wave Cleared!</span><button class="btn-mini" style="background:#fbbf24; color:#090d16; border:none; padding:5px 10px;" onclick="finishMatch(true, true)">💰 Cash Out</button></div>
+    <div class="tctrl">
+      <div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
+      <div class="apad"><button class="abtn b-dsh" id="b-dsh">DASH</button><button class="abtn b-spc" id="b-spc">ART</button><button class="abtn b-blk" id="b-blk">GUARD</button><button class="abtn b-atk" id="b-atk">SLASH</button></div>
+    </div>
+    <div id="modal-pause" class="backdrop hidden"><div class="mcard" style="max-width:350px; text-align:center;"><div class="mhead"><h3>⏸ PAUSED</h3><button class="btn-x" onclick="resumeArena()">✕</button></div><div class="mbody" style="display:flex; flex-direction:column; gap:9px;"><button class="btn-green" onclick="resumeArena()">▶️ RESUME</button><button class="bw bw-eq" style="padding:11px;" onclick="restartMatch()">🔄 RESTART</button><button class="bw bw-buy" style="padding:11px;" id="btn-plobby" onclick="exitToLobby()">🏠 GO TO LOBBY</button></div></div></div>
+    <div id="modal-result" class="backdrop hidden"><div class="mcard" style="max-width:380px; text-align:center;"><div class="mhead" style="justify-content:center;"><h3 id="r-title">VICTORY!</h3></div><div class="mbody" style="display:flex; flex-direction:column; gap:10px;"><p id="r-sub" style="color:#cbd5e1; font-size:0.86rem;"></p><div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; background:#090d16; padding:10px; border-radius:11px;"><div><div style="font-size:0.68rem; color:#94a3b8;">GOLD</div><strong style="color:#fbbf24;" id="r-gold">+0</strong></div><div><div style="font-size:0.68rem; color:#94a3b8;">STEEL</div><strong style="color:#38bdf8;" id="r-steel">+0</strong></div><div><div style="font-size:0.68rem; color:#94a3b8;">XP</div><strong style="color:#34d399;" id="r-xp">+0</strong></div></div><button class="btn-green" id="r-next">CONTINUE</button><button class="bw bw-eq" style="padding:10px;" onclick="exitToLobby()">🏠 DOJO LOBBY</button></div></div></div>
+        </section>
+            .lobby-mid { flex: 1; display: grid; grid-template-columns: 84px 1fr 88px; align-items: center; gap: 6px; min-height: 0; }
+    .dock { display: flex; flex-direction: column; gap: 8px; z-index: 8; }
+    .tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-radius: 13px; border: 1.5px solid rgba(255,255,255,0.2); background: linear-gradient(180deg, #1e293b, #0f172a); box-shadow: 0 4px 0 #060911; color: #fff; cursor: pointer; }
+    .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #060911; }
+    .tile-ic { font-size: 1.35rem; line-height: 1; }
+    .tile-lb { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; text-align: center; }
+    .t-camp { background: linear-gradient(180deg, #0284c7, #1d4ed8); border-color: #7dd3fc; box-shadow: 0 4px 0 #1e3a8a; }
+    .t-boss { background: linear-gradient(180deg, #dc2626, #991b1b); border-color: #fca5a5; box-shadow: 0 4px 0 #450a0a; }
+    .t-surv { background: linear-gradient(180deg, #d97706, #92400e); border-color: #fde047; box-shadow: 0 4px 0 #451a03; }
+    .t-rank { background: linear-gradient(180deg, #059669, #065f46); border-color: #6ee7b7; box-shadow: 0 4px 0 #022c22; }
+    .dot { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: #ef4444; border: 2px solid #fff; }
+    .stage { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #lobby-canvas { width: 100%; height: 100%; max-height: 320px; cursor: pointer; }
+    .cp-tag { position: absolute; bottom: 4px; padding: 4px 12px; border-radius: 99px; background: rgba(9,13,22,0.9); border: 1px solid rgba(251,191,36,0.45); font-size: 0.7rem; font-weight: 800; color: #fde68a; pointer-events: none; }
+    .botbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 10; }
+    .eq-box { background: rgba(15,23,42,0.92); border: 1.5px solid rgba(255,255,255,0.14); padding: 6px 10px; border-radius: 11px; font-size: 0.74rem; font-weight: 700; }
+    .btn-fight { padding: 10px 20px; border-radius: 13px; border: 2px solid #fef08a; background: linear-gradient(180deg, #facc15, #ea580c); box-shadow: 0 4px 0 #7c2d12; color: #090d16; font-weight: 900; font-size: 0.88rem; letter-spacing: 0.06em; cursor: pointer; }
+
+    .backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(4,6,12,0.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .mcard { width: 100%; max-width: 680px; max-height: 86vh; background: var(--panel); border: 2px solid rgba(251,191,36,0.38); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; }
+    .mhead { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #090d16; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .mhead h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--gold); }
+    .btn-x { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(239,68,68,0.5); background: rgba(239,68,68,0.2); color: #fca5a5; font-weight: 900; cursor: pointer; }
+    .mbody { padding: 14px; overflow-y: auto; flex: 1; }
+    .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
+    .wcard { background: var(--card); border: 2px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
+    .wcard.eq { border-color: var(--gold); }
+    .bw { width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: 800; font-size: 0.74rem; cursor: pointer; }
+    .bw-buy { background: linear-gradient(180deg, #fbbf24, #d97706); color: #090d16; }
+    .bw-eq { background: #334155; color: #fff; }
+    .bw-act { background: #059669; color: #fff; }
+    .bw-upg { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #090d16; margin-top: 4px; }
+    .bw:disabled { opacity: 0.45; cursor: not-allowed; }
+    .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+    .lcard { background: var(--card); border: 1.5px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 9px; text-align: center; cursor: pointer; }
+    .lcard.boss { border-color: rgba(239,68,68,0.7); background: #26121b; }
+    .lcard.lock { opacity: 0.42; cursor: not-allowed; }
+    .rrow { display: grid; grid-template-columns: 42px 1fr 75px 80px; align-items: center; padding: 8px 10px; background: var(--card); border-radius: 10px; margin-bottom: 6px; font-size: 0.82rem; }
+    .rrow.me { border: 1.5px solid var(--gold); background: rgba(251,191,36,0.14); }
+
+    #screen-arena { z-index: 60; background: #05070c; overflow: hidden; }
+    #arena-canvas { width: 100%; height: 100%; display: block; }
+    .ahud { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 65; }
+    .fhud { width: 35%; max-width: 260px; background: rgba(9,13,22,0.85); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 11px; padding: 6px 9px; }
+    .hrow { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; margin-bottom: 4px; }
+    .hptrack { width: 100%; height: 10px; background: #0f172a; border-radius: 99px; overflow: hidden; }
+    .hpp { height: 100%; width: 100%; background: linear-gradient(90deg, #0284c7, #00f0ff); }
+    .hpe { height: 100%; width: 100%; background: linear-gradient(90deg, #b91c1c, #ef4444); }
+    .acenter { display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: auto; }
+    .btn-alobby { padding: 6px 12px; border-radius: 10px; border: 1.5px solid rgba(251,191,36,0.65); background: rgba(15,23,42,0.92); color: #fde047; font-weight: 900; font-size: 0.72rem; cursor: pointer; }
+    .wbadge { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(9,13,22,0.88); border: 1px solid rgba(255,255,255,0.15); }
+    #surv-banner { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 68; background: rgba(15,23,42,0.96); border: 2px solid var(--gold); border-radius: 13px; padding: 7px 14px; display: flex; align-items: center; gap: 10px; }
+    .tctrl { position: fixed; inset: 0; pointer-events: none; z-index: 64; }
+    .joy-zone { position: absolute; bottom: 18px; left: 16px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.2); pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; }
+    .joy-knob { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #38bdf8, #0284c7); border: 2px solid #bae6fd; pointer-events: none; }
+    .apad { position: absolute; bottom: 18px; right: 16px; width: 176px; height: 146px; pointer-events: auto; touch-action: none; }
+    .abtn { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 rgba(0,0,0,0.65); cursor: pointer; }
+    .abtn:active { transform: translateY(3px); }
+    .b-atk { right: 0; bottom: 0; width: 72px; height: 72px; background: radial-gradient(circle, #ef4444, #991b1b); border-color: #fca5a5; font-size: 0.8rem; }
+    .b-spc { right: 76px; bottom: 54px; width: 58px; height: 58px; background: radial-gradient(circle, #f59e0b, #b45309); border-color: #fde047; font-size: 0.7rem; }
+    .b-blk { right: 82px; bottom: 0; width: 52px; height: 52px; background: radial-gradient(circle, #0284c7, #1e3a8a); border-color: #7dd3fc; font-size: 0.65rem; }
+    .b-dsh { right: 6px; bottom: 80px; width: 50px; height: 50px; background: radial-gradient(circle, #10b981, #065f46); border-color: #6ee7b7; font-size: 0.65rem; }
+    #toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 200; background: #0f172a; border: 1.5px solid var(--gold); color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 800; pointer-events: none; }
+  </style>
+</head>
+<body>
+    <div id="toast" class="hidden"></div>
+
+  <section id="screen-splash" class="screen">
+    <div class="splash-slash"></div>
+    <h1 class="hero-title">SHADOW DOJO</h1>
+    <div class="aagaz-badge">⚔️ by AAGAZ BROTHERS</div>
+    <p class="splash-sub">Master 9 Legendary Indian &amp; Shinobi Weapons • Forge Shadow Steel • Conquer Global Rankings</p>
+    <button class="btn-enter" id="btn-enter-dojo" onclick="enterFromSplash()">ENTER DOJO</button>
+  </section>
+
+  <section id="screen-auth" class="screen hidden">
+    <div class="auth-box">
+      <div style="text-align:center;">
+        <h2 style="font-family:'Cinzel',serif; color:var(--gold); font-size:1.45rem;">SHADOW DOJO</h2>
+        <div class="aagaz-badge" style="font-size:0.62rem; padding:3px 11px;">by AAGAZ BROTHERS</div>
+      </div>
+      <div id="auth-forms">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-signup" onclick="switchTab('signup')">NEW FIGHTER</button>
+          <button class="auth-tab" id="tab-login" onclick="switchTab('login')">LOGIN</button>
+          <button class="auth-tab" id="tab-recover" onclick="switchTab('recover')">PASSKEY RESET</button>
+        </div>
+        <form id="form-signup" onsubmit="handleSignUp(event)">
+          <div class="fg"><label class="fl"><span>Unique Fighter ID</span><span id="id-tag" style="color:#94a3b8;">3–14 chars</span></label><input type="text" id="su-id" class="fi" placeholder="e.g. AadibBlaze" maxlength="14" oninput="checkIdLive()" required /></div>
+          <div class="fg"><label class="fl"><span>6-Digit Password</span><span style="color:#fbbf24;">Strictly 6 Digits</span></label><input type="password" id="su-pass" class="fi" inputmode="numeric" maxlength="6" placeholder="e.g. 786420" required /></div>
+          <div class="fg"><label class="fl"><span>Unique 8-Char Passkey (Letters + Digits)</span><span style="color:#38bdf8;">8 Chars</span></label><div class="pk-row"><input type="text" id="su-pk" class="fi" maxlength="8" placeholder="AGZ786X9" style="text-transform:uppercase; font-family:monospace;" required /><button type="button" class="btn-mini" onclick="fillPk()">🎲 Generate</button></div></div>
+          <div class="hint" id="su-hint"></div>
+          <button type="submit" class="btn-green">CREATE FIGHTER ACCOUNT</button>
+        </form>
+        <form id="form-login" class="hidden" onsubmit="handleLogin(event)">
+          <div class="fg"><label class="fl"><span>Fighter ID</span></label><input type="text" id="li-id" class="fi" placeholder="Your Fighter ID" required /></div>
+          <div class="fg"><label class="fl"><span>6-Digit Password</span></label><input type="password" id="li-pass" class="fi" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" required /></div>
+          <div class="hint" id="li-hint"></div>
+          <button type="submit" class="btn-green">LOGIN TO DOJO</button>
+        </form>
+        <form id="form-recover" class="hidden" onsubmit="handleRecover(event)">
+          <div class="fg"><label class="fl"><span>Fighter ID</span></label><input type="text" id="rc-id" class="fi" placeholder="Your Fighter ID" required /></div>
+          <div class="fg"><label class="fl"><span>8-Char Passkey</span></label><input type="text" id="rc-pk" class="fi" maxlength="8" placeholder="8-char Passkey" style="text-transform:uppercase; font-family:monospace;" required /></div>
+          <div class="fg"><label class="fl"><span>New 6-Digit Password</span></label><input type="password" id="rc-pass" class="fi" inputmode="numeric" maxlength="6" placeholder="New 6-digit PIN" required /></div>
+          <div class="hint" id="rc-hint"></div>
+          <button type="submit" class="btn-green">RESET PASSWORD &amp; ENTER</button>
+        </form>
+        <button type="button" class="btn-guest" onclick="playAsGuest()">Play Offline Practice (Without Global Ranking)</button>
+      </div>
+      <div id="vault-view" class="vault-card hidden">
+        <div class="vault-warn">📸 SCREENSHOT KAR KE RAKH LO!<br/>Yeh ID, Password aur Passkey aage login aur recovery mein kaam aayegi.</div>
+        <div class="vault-grid">
+          <div class="vault-item"><span style="color:#94a3b8;">FIGHTER ID</span><span class="vault-val" id="v-id">-</span></div>
+          <div class="vault-item"><span style="color:#94a3b8;">6-DIGIT PASSWORD</span><span class="vault-val" id="v-pass">-</span></div>
+          <div class="vault-item"><span style="color:#94a3b8;">8-CHAR PASSKEY</span><span class="vault-val" id="v-pk">-</span></div>
+        </div>
+        <button class="btn-green" onclick="enterLobby()">✅ SCREENSHOT DONE — ENTER LOBBY</button>
+      </div>
+    </div>
+  </section>
+    <section id="screen-lobby" class="screen hidden">
+    <div class="topbar">
+      <div class="prof-pill">
+        <span style="font-size:1.3rem;">🥷</span>
+        <div>
+          <div style="display:flex; align-items:center; gap:5px;"><strong style="font-size:0.86rem;" id="hud-id">Fighter</strong><span class="rank-tag" id="hud-title">Novice</span></div>
+          <div style="font-size:0.65rem; color:#94a3b8;" id="hud-xp">0 XP • Best Wave: 0</div>
+        </div>
+      </div>
+      <div class="brand-mid"><div class="lobby-logo">SHADOW DOJO</div><div class="lobby-pop">by AAGAZ BROTHERS</div></div>
+      <div class="curr-bar">
+        <div class="cpill" style="color:#fde047;">🪙 <span id="hud-gold">100</span></div>
+        <div class="cpill" style="color:#7dd3fc;">💠 <span id="hud-steel">2</span></div>
+        <button class="btn-gear" onclick="openModal('modal-settings')">⚙️</button>
+      </div>
+    </div>
+    <div class="lobby-mid">
+      <div class="dock">
+        <button class="tile" onclick="openModal('modal-armory')"><span class="tile-ic">⚔️</span><span class="tile-lb">Armory (9)</span></button>
+        <button class="tile" onclick="claimDaily()"><span class="dot" id="daily-dot"></span><span class="tile-ic">🎁</span><span class="tile-lb">Daily Gift</span></button>
+        <button class="tile" onclick="openModal('modal-missions')"><span class="tile-ic">📜</span><span class="tile-lb">Missions</span></button>
+        <button class="tile" onclick="openModal('modal-skins')"><span class="tile-ic">🎭</span><span class="tile-lb">Aura Skins</span></button>
+      </div>
+      <div class="stage">
+        <canvas id="lobby-canvas" onclick="heroFlourish=22; playSfx('slash');"></canvas>
+        <div class="cp-tag">⚡ POWER: <span id="hud-cp" style="color:#fff;">120</span> • Tap Fighter</div>
+      </div>
+      <div class="dock">
+        <button class="tile t-camp" onclick="openModal('modal-campaign')"><span class="tile-ic">🏯</span><span class="tile-lb">Campaign</span></button>
+        <button class="tile t-boss" onclick="openModal('modal-boss')"><span class="tile-ic">👹</span><span class="tile-lb">Boss Fight</span></button>
+        <button class="tile t-surv" onclick="startSurvival()"><span class="tile-ic">💀</span><span class="tile-lb">Survival</span></button>
+        <button class="tile t-rank" onclick="openModal('modal-rankings')"><span class="tile-ic">🏆</span><span class="tile-lb">Rankings</span></button>
+      </div>
+    </div>
+    <div class="botbar">
+      <div class="eq-box">Weapon: <strong id="hud-wep" style="color:var(--gold);">Bamboo Bo Staff</strong> <span id="hud-wlvl" style="color:var(--steel);">Lv.1</span></div>
+      <button class="btn-fight" onclick="startCampaignLevel(Math.min(15, state.campaign_cleared + 1))">⚔️ FIGHT LVL <span id="hud-nlvl">1</span></button>
+    </div>
+  </section>
+
+  <div id="modal-armory" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>⚔️ DOJO ARMORY (9 WEAPONS)</h3><button class="btn-x" onclick="closeModal('modal-armory')">✕</button></div><div class="mbody"><p style="font-size:0.75rem; color:#94a3b8; margin-bottom:10px;">Buy with Gold (🪙). Upgrade weapon &amp; Special Art (Lv.1→5) with Shadow Steel (💠).</p><div class="wgrid" id="armory-grid"></div></div></div></div>
+  <div id="modal-campaign" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>🏯 CAMPAIGN (15 LEVELS)</h3><button class="btn-x" onclick="closeModal('modal-campaign')">✕</button></div><div class="mbody"><div class="lgrid" id="camp-grid"></div></div></div></div>
+  <div id="modal-boss" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>👹 BOSS DUELS (FARM SHADOW STEEL)</h3><button class="btn-x" onclick="closeModal('modal-boss')">✕</button></div><div class="mbody" id="boss-list"></div></div></div>
+  <div id="modal-rankings" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>🏆 WORLDWIDE DOJO RANKINGS</h3><button class="btn-x" onclick="closeModal('modal-rankings')">✕</button></div><div class="mbody"><div id="rank-list">Loading...</div><div id="my-rank" style="margin-top:8px; padding:9px; border-radius:10px; background:#090d16; border:1px solid var(--gold); font-size:0.8rem; font-weight:800;"></div></div></div></div>
+  <div id="modal-missions" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>📜 DOJO MISSIONS</h3><button class="btn-x" onclick="closeModal('modal-missions')">✕</button></div><div class="mbody" id="mission-list"></div></div></div>
+  <div id="modal-skins" class="backdrop hidden"><div class="mcard"><div class="mhead"><h3>🎭 AURA SKINS</h3><button class="btn-x" onclick="closeModal('modal-skins')">✕</button></div><div class="mbody" id="skin-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:8px;"></div></div></div>
+  <div id="modal-settings" class="backdrop hidden"><div class="mcard" style="max-width:400px;"><div class="mhead"><h3>⚙️ SETTINGS</h3><button class="btn-x" onclick="closeModal('modal-settings')">✕</button></div><div class="mbody" style="display:flex; flex-direction:column; gap:10px;"><div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:11px; border-radius:11px;"><span>🔊 Sound Effects</span><button id="btn-sfx" class="btn-mini" onclick="toggleAudio('sfx')">ON</button></div><div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:11px; border-radius:11px;"><span>🎵 Dojo Music</span><button id="btn-bgm" class="btn-mini" onclick="toggleAudio('bgm')">ON</button></div><div style="background:var(--card); padding:11px; border-radius:11px; font-size:0.78rem;"><div><strong>ID:</strong> <span id="set-id">-</span></div><div><strong>Sync:</strong> <span id="set-sync">-</span></div></div><button class="bw bw-eq" style="padding:11px;" onclick="logoutAcc()">🚪 LOGOUT</button><button class="bw" style="padding:11px; background:#991b1b; color:#fff;" onclick="deleteAcc()">🗑️ DELETE ACCOUNT PERMANENTLY</button></div></div></div>
+    <section id="screen-arena" class="screen hidden">
     <canvas id="arena-canvas"></canvas>
     <div class="ahud">
       <div class="fhud"><div class="hrow"><span id="ap-name" style="color:#7dd3fc;">Player</span><span id="ap-hptxt">100/100</span></div><div class="hptrack"><div class="hpp" id="ap-hp"></div></div><div style="font-size:0.65rem; color:#fbbf24; margin-top:2px;" id="ap-combo"></div></div>
@@ -290,40 +444,57 @@
       { id: 'emerald', name: 'Jade Viper', color: '#10b981', price: 2000 },
       { id: 'violet', name: 'Astral Void', color: '#c084fc', price: 3500 }
     ];
-
-    let currentUser = null, isGuest = false, hbTimer = null, heroFlourish = 0;
+        let currentUser = null, isGuest = false, hbTimer = null, heroFlourish = 0;
     let state = {
       fighter_id: 'Guest', gold: 100, shadow_steel: 2, xp: 0, best_wave: 0, campaign_cleared: 0,
       equipped_weapon: 'bo_staff', owned_weapons: ['bo_staff'], weapon_levels: { bo_staff: 1 },
       equipped_skin: 'cyan', owned_skins: ['cyan'], daily_date: '', kills: 0, parries: 0, claimed: [], sfx: true, bgm: true
     };
 
+    function hydrateState(data) {
+      const sj = (data && data.save_json && typeof data.save_json === 'object') ? data.save_json : {};
+      state = {
+        ...state, ...sj, fighter_id: (data && data.fighter_id) || state.fighter_id,
+        gold: Number((data && data.gold) ?? 100), shadow_steel: Number((data && data.shadow_steel) ?? 2),
+        xp: Number((data && data.xp) ?? 0), best_wave: Number((data && data.best_wave) ?? 0),
+        campaign_cleared: Number((data && data.campaign_cleared) ?? 0),
+        equipped_weapon: (data && data.equipped_weapon) || 'bo_staff',
+        owned_weapons: Array.isArray(sj.owned_weapons) && sj.owned_weapons.length ? sj.owned_weapons : ['bo_staff'],
+        weapon_levels: (sj.weapon_levels && typeof sj.weapon_levels === 'object') ? sj.weapon_levels : { bo_staff: 1 },
+        owned_skins: Array.isArray(sj.owned_skins) && sj.owned_skins.length ? sj.owned_skins : ['cyan']
+      };
+    }
+
     function rankTitle(xp) { return xp >= 15000 ? 'Grand Shogun' : xp >= 8000 ? 'Eclipse Master' : xp >= 3500 ? 'Iron Ronin' : xp >= 1000 ? 'Shadow Disciple' : 'Novice'; }
     function combatPower() { const w = WEAPONS.find(x => x.id === state.equipped_weapon) || WEAPONS[0]; const l = state.weapon_levels[w.id] || 1; return Math.round((w.dmg * (1 + (l - 1) * 0.24) * w.speed * 4.5) + l * 35); }
 
     let actx = null, bgmInt = null;
     function initAudio() {
-      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      if (!bgmInt) {
-        const notes = [220, 261.6, 293.7, 329.6, 392, 440]; let i = 0;
-        bgmInt = setInterval(() => {
-          if (!state.bgm || !actx || actx.state !== 'running') return;
-          const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
-          o.frequency.setValueAtTime(notes[i++ % 6] * (i % 8 === 0 ? 0.5 : 1), t);
-          g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.42);
-          o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.44);
-        }, 540);
-      }
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        if (!bgmInt) {
+          const notes = [220, 261.6, 293.7, 329.6, 392, 440]; let i = 0;
+          bgmInt = setInterval(() => {
+            if (!state.bgm || !actx || actx.state !== 'running') return;
+            const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+            o.frequency.setValueAtTime(notes[i++ % 6] * (i % 8 === 0 ? 0.5 : 1), t);
+            g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.42);
+            o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.44);
+          }, 540);
+        }
+      } catch (e) {}
     }
     function playSfx(type) {
       if (!state.sfx || !actx) return;
-      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
-      o.connect(g); g.connect(actx.destination);
-      if (type === 'slash') { o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.12); g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13); o.start(t); o.stop(t + 0.13); }
-      else if (type === 'hit') { o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.16); g.gain.setValueAtTime(0.26, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.17); o.start(t); o.stop(t + 0.17); }
-      else if (type === 'parry') { o.frequency.setValueAtTime(1280, t); o.frequency.exponentialRampToValueAtTime(2200, t + 0.18); g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2); o.start(t); o.stop(t + 0.2); }
-      else { o.frequency.setValueAtTime(980, t); o.frequency.setValueAtTime(1320, t + 0.07); g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); o.start(t); o.stop(t + 0.19); }
+      try {
+        const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+        o.connect(g); g.connect(actx.destination);
+        if (type === 'slash') { o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.12); g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13); o.start(t); o.stop(t + 0.13); }
+        else if (type === 'hit') { o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.16); g.gain.setValueAtTime(0.26, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.17); o.start(t); o.stop(t + 0.17); }
+        else if (type === 'parry') { o.frequency.setValueAtTime(1280, t); o.frequency.exponentialRampToValueAtTime(2200, t + 0.18); g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2); o.start(t); o.stop(t + 0.2); }
+        else { o.frequency.setValueAtTime(980, t); o.frequency.setValueAtTime(1320, t + 0.07); g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); o.start(t); o.stop(t + 0.19); }
+      } catch (e) {}
     }
     function toggleAudio(k) { state[k] = !state[k]; document.getElementById('btn-' + k).textContent = state[k] ? 'ON' : 'OFF'; saveState(); }
 
@@ -335,7 +506,7 @@
     }
     function fillPk() { document.getElementById('su-pk').value = genPk(); }
     async function getGeo() {
-      try { const r = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(2500) }); const d = await r.json(); return { city: d.city || 'Unknown', country: d.country_name || 'Unknown' }; }
+      try { const r = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(2200) }); const d = await r.json(); return { city: d.city || 'Unknown', country: d.country_name || 'Unknown' }; }
       catch { return { city: (Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown').split('/').pop(), country: 'Global' }; }
     }
 
@@ -351,13 +522,31 @@
         tag.style.color = data ? '#ef4444' : '#10b981';
       }, 350);
     }
+        function showOnlyScreen(id) {
+      ['screen-splash', 'screen-auth', 'screen-lobby', 'screen-arena'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.classList.toggle('hidden', s !== id);
+      });
+    }
 
-    function enterFromSplash() {
+    function showAuthScreen() {
+      showOnlyScreen('screen-auth');
+      fillPk();
+    }
+
+    async function enterFromSplash() {
       initAudio(); playSfx('parry');
-      document.getElementById('screen-splash').classList.add('hidden');
-      const saved = localStorage.getItem('sd_session');
-      if (saved && sb) resumeSession(saved);
-      else { document.getElementById('screen-auth').classList.remove('hidden'); fillPk(); }
+      const btn = document.getElementById('btn-enter-dojo'), saved = localStorage.getItem('sd_session');
+      if (saved && sb) {
+        btn.textContent = 'LOADING DOJO...';
+        try {
+          await Promise.race([resumeSession(saved), new Promise((_, rej) => setTimeout(() => rej('timeout'), 4000))]);
+        } catch (err) {
+          localStorage.removeItem('sd_session');
+          showAuthScreen();
+        }
+        btn.textContent = 'ENTER DOJO';
+      } else { showAuthScreen(); }
     }
 
     function switchTab(t) {
@@ -374,15 +563,12 @@
       if (!/^\d{6}$/.test(pass)) { hint.style.color = '#ef4444'; hint.textContent = 'Password must be strictly 6 digits.'; return; }
       if (!/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]{8}$/.test(pk)) { hint.style.color = '#ef4444'; hint.textContent = 'Passkey must be 8 chars (letters + digits).'; return; }
       if (!sb) { hint.style.color = '#ef4444'; hint.textContent = 'Cloud unavailable. Use Offline Practice.'; return; }
-
       hint.style.color = '#38bdf8'; hint.textContent = 'Checking unique ID & Passkey...';
       const { data: exId } = await sb.from('players').select('fighter_id').ilike('fighter_id', id).maybeSingle();
       if (exId) { hint.style.color = '#ef4444'; hint.textContent = 'Fighter ID already exists!'; return; }
-
       const pHash = await sha256(pass), kHash = await sha256(pk);
       const { data: exPk } = await sb.from('players').select('fighter_id').eq('passkey_hash', kHash).maybeSingle();
       if (exPk) { hint.style.color = '#ef4444'; hint.textContent = 'Passkey taken! Tap Generate.'; return; }
-
       const geo = await getGeo();
       state.fighter_id = id;
       const { error } = await sb.from('players').insert({
@@ -391,34 +577,22 @@
         city: geo.city, country: geo.country, login_count: 1, save_json: state
       });
       if (error) { hint.style.color = '#ef4444'; hint.textContent = error.message; return; }
-
-      currentUser = id; isGuest = false;
-      localStorage.setItem('sd_session', id);
-      document.getElementById('v-id').textContent = id;
-      document.getElementById('v-pass').textContent = pass;
-      document.getElementById('v-pk').textContent = pk;
-      document.getElementById('auth-forms').classList.add('hidden');
-      document.getElementById('vault-view').classList.remove('hidden');
-      playSfx('coin');
+      currentUser = id; isGuest = false; localStorage.setItem('sd_session', id);
+      document.getElementById('v-id').textContent = id; document.getElementById('v-pass').textContent = pass; document.getElementById('v-pk').textContent = pk;
+      document.getElementById('auth-forms').classList.add('hidden'); document.getElementById('vault-view').classList.remove('hidden'); playSfx('coin');
     }
-
-    function enterLobbyFromVault() { document.getElementById('screen-auth').classList.add('hidden'); enterLobby(); }
 
     async function handleLogin(e) {
       e.preventDefault();
       const id = document.getElementById('li-id').value.trim(), pass = document.getElementById('li-pass').value.trim(), hint = document.getElementById('li-hint');
       hint.style.color = '#38bdf8'; hint.textContent = 'Connecting...';
-      const { data } = await sb.from('players').select('*').ilike('fighter_id', id).maybeSingle();
+      const { data, error } = await sb.from('players').select('*').ilike('fighter_id', id).maybeSingle();
+      if (error) { hint.style.color = '#ef4444'; hint.textContent = error.message; return; }
       if (!data) { hint.style.color = '#ef4444'; hint.textContent = 'Fighter ID not found.'; return; }
       if (data.pass_hash !== await sha256(pass)) { hint.style.color = '#ef4444'; hint.textContent = 'Wrong 6-digit password!'; return; }
-
-      const geo = await getGeo();
-      currentUser = data.fighter_id; isGuest = false;
-      state = { ...state, ...(data.save_json || {}), fighter_id: data.fighter_id, gold: data.gold, shadow_steel: data.shadow_steel, xp: data.xp, best_wave: data.best_wave, campaign_cleared: data.campaign_cleared, equipped_weapon: data.equipped_weapon };
-      await sb.from('players').update({ login_count: (data.login_count || 1) + 1, city: geo.city, country: geo.country, last_active: new Date().toISOString() }).eq('fighter_id', currentUser);
-      localStorage.setItem('sd_session', currentUser);
-      document.getElementById('screen-auth').classList.add('hidden');
+      currentUser = data.fighter_id; isGuest = false; hydrateState(data); localStorage.setItem('sd_session', currentUser);
       enterLobby();
+      getGeo().then(geo => { sb.from('players').update({ login_count: (data.login_count || 1) + 1, city: geo.city, country: geo.country, last_active: new Date().toISOString() }).eq('fighter_id', currentUser); });
     }
 
     async function handleRecover(e) {
@@ -428,23 +602,16 @@
       const { data } = await sb.from('players').select('*').ilike('fighter_id', id).maybeSingle();
       if (!data || data.passkey_hash !== await sha256(pk)) { hint.style.color = '#ef4444'; hint.textContent = 'Invalid Fighter ID or 8-char Passkey!'; return; }
       await sb.from('players').update({ pass_hash: await sha256(np), last_active: new Date().toISOString() }).eq('fighter_id', data.fighter_id);
-      currentUser = data.fighter_id; isGuest = false;
-      state = { ...state, ...(data.save_json || {}), fighter_id: data.fighter_id };
-      localStorage.setItem('sd_session', currentUser);
-      document.getElementById('screen-auth').classList.add('hidden');
-      enterLobby();
+      currentUser = data.fighter_id; isGuest = false; hydrateState(data); localStorage.setItem('sd_session', currentUser); enterLobby();
     }
 
     async function resumeSession(id) {
-      const { data } = await sb.from('players').select('*').eq('fighter_id', id).maybeSingle();
-      if (data) {
-        currentUser = data.fighter_id; isGuest = false;
-        state = { ...state, ...(data.save_json || {}), fighter_id: data.fighter_id, gold: data.gold, shadow_steel: data.shadow_steel, xp: data.xp, best_wave: data.best_wave, campaign_cleared: data.campaign_cleared, equipped_weapon: data.equipped_weapon };
-        enterLobby();
-      } else { localStorage.removeItem('sd_session'); document.getElementById('screen-auth').classList.remove('hidden'); fillPk(); }
+      const { data, error } = await sb.from('players').select('*').eq('fighter_id', id).maybeSingle();
+      if (data && !error) { currentUser = data.fighter_id; isGuest = false; hydrateState(data); enterLobby(); }
+      else { localStorage.removeItem('sd_session'); showAuthScreen(); }
     }
 
-    function playAsGuest() { isGuest = true; currentUser = null; state.fighter_id = 'Guest_' + Math.floor(100 + Math.random() * 899); document.getElementById('screen-auth').classList.add('hidden'); enterLobby(); }
+    function playAsGuest() { isGuest = true; currentUser = null; state.fighter_id = 'Guest_' + Math.floor(100 + Math.random() * 899); enterLobby(); }
 
     async function saveState() {
       updateLobbyUI();
@@ -458,25 +625,24 @@
     }
 
     function enterLobby() {
-      document.getElementById('screen-arena').classList.add('hidden');
-      document.getElementById('screen-lobby').classList.remove('hidden');
+      showOnlyScreen('screen-lobby');
       updateLobbyUI();
-      startLobbyAnim();
+      try { startLobbyAnim(); } catch (e) {}
       if (hbTimer) clearInterval(hbTimer);
       hbTimer = setInterval(() => { if (!isGuest && currentUser && sb) sb.from('players').update({ last_active: new Date().toISOString() }).eq('fighter_id', currentUser); }, 60000);
     }
 
     function updateLobbyUI() {
-      document.getElementById('hud-id').textContent = state.fighter_id;
-      document.getElementById('hud-title').textContent = rankTitle(state.xp);
-      document.getElementById('hud-xp').textContent = `${state.xp.toLocaleString()} XP • Best Wave: ${state.best_wave}`;
-      document.getElementById('hud-gold').textContent = state.gold.toLocaleString();
-      document.getElementById('hud-steel').textContent = state.shadow_steel;
+      document.getElementById('hud-id').textContent = state.fighter_id || 'Fighter';
+      document.getElementById('hud-title').textContent = rankTitle(state.xp || 0);
+      document.getElementById('hud-xp').textContent = `${(state.xp || 0).toLocaleString()} XP • Best Wave: ${state.best_wave || 0}`;
+      document.getElementById('hud-gold').textContent = (state.gold || 0).toLocaleString();
+      document.getElementById('hud-steel').textContent = state.shadow_steel || 0;
       document.getElementById('hud-cp').textContent = combatPower();
       const w = WEAPONS.find(x => x.id === state.equipped_weapon) || WEAPONS[0];
       document.getElementById('hud-wep').textContent = w.name;
       document.getElementById('hud-wlvl').textContent = `Lv.${state.weapon_levels[w.id] || 1}`;
-      document.getElementById('hud-nlvl').textContent = Math.min(15, state.campaign_cleared + 1);
+      document.getElementById('hud-nlvl').textContent = Math.min(15, (state.campaign_cleared || 0) + 1);
       document.getElementById('daily-dot').classList.toggle('hidden', state.daily_date === new Date().toDateString());
       document.getElementById('set-id').textContent = state.fighter_id;
       document.getElementById('set-sync').textContent = isGuest ? 'Offline Guest' : 'Supabase Live';
@@ -486,7 +652,8 @@
       const c = document.getElementById('lobby-canvas'), ctx = c.getContext('2d'); let t = 0;
       function loop() {
         if (document.getElementById('screen-lobby').classList.contains('hidden')) return;
-        const r = c.getBoundingClientRect(); if (c.width !== r.width || c.height !== r.height) { c.width = r.width; c.height = r.height; }
+        const r = c.getBoundingClientRect(), cw = Math.max(200, Math.round(r.width)), ch = Math.max(220, Math.round(r.height));
+        if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
         ctx.clearRect(0, 0, c.width, c.height); t += 0.04; if (heroFlourish > 0) heroFlourish--;
         const skin = SKINS.find(s => s.id === state.equipped_skin) || SKINS[0];
         const slash = heroFlourish > 0 ? Math.sin((22 - heroFlourish) * 0.3) * 1.9 : 0;
@@ -495,9 +662,8 @@
         requestAnimationFrame(loop);
       }
       loop();
-    }
-
-    function openModal(id) {
+                          }
+        function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
       if (id === 'modal-armory') renderArmory();
       if (id === 'modal-campaign') renderCamp();
@@ -570,11 +736,7 @@
       my.textContent = isGuest ? 'Guest: Sign up to enter Global Rankings!' : `Your Rank: #${pos > 0 ? pos : '-'} • ${state.fighter_id} (${state.xp} XP)`;
     }
     function renderMissions() {
-      const ms = [
-        { id: 'm1', t: 'Defeat 10 Enemies', p: state.kills, g: 10, gold: 250, st: 1 },
-        { id: 'm2', t: 'Land 3 Perfect Parries', p: state.parries, g: 3, gold: 300, st: 2 },
-        { id: 'm3', t: 'Reach Survival Wave 5', p: state.best_wave, g: 5, gold: 500, st: 2 }
-      ];
+      const ms = [{ id: 'm1', t: 'Defeat 10 Enemies', p: state.kills, g: 10, gold: 250, st: 1 }, { id: 'm2', t: 'Land 3 Perfect Parries', p: state.parries, g: 3, gold: 300, st: 2 }, { id: 'm3', t: 'Reach Survival Wave 5', p: state.best_wave, g: 5, gold: 500, st: 2 }];
       const box = document.getElementById('mission-list'); box.innerHTML = '';
       ms.forEach(m => {
         const cl = state.claimed.includes(m.id), rd = m.p >= m.g && !cl;
@@ -590,18 +752,16 @@
     }
     function logoutAcc() { localStorage.removeItem('sd_session'); location.reload(); }
     async function deleteAcc() { if (!confirm('Delete account permanently?')) return; if (!isGuest && currentUser && sb) await sb.from('players').delete().eq('fighter_id', currentUser); localStorage.removeItem('sd_session'); location.reload(); }
-
-    let ar = { active: false, paused: false, mode: 'campaign', lvl: 1, bossId: null, wave: 1, maxW: 2, gold: 0, steel: 0, xp: 0, p: null, ens: [], parts: [], stains: [], projs: [], shake: 0, bFlash: 0 };
+        let ar = { active: false, paused: false, mode: 'campaign', lvl: 1, bossId: null, wave: 1, maxW: 2, gold: 0, steel: 0, xp: 0, p: null, ens: [], parts: [], stains: [], projs: [], shake: 0, bFlash: 0 };
     const keys = {}; let joy = { x: 0, y: 0 };
     function startCampaignLevel(l) { ar.mode = 'campaign'; ar.lvl = l; ar.wave = 1; ar.maxW = l % 5 === 0 ? 2 : (l <= 4 ? 2 : 3); launchArena(); }
     function startBoss(id) { ar.mode = 'boss'; ar.bossId = id; ar.wave = 1; ar.maxW = 1; launchArena(); }
     function startSurvival() { ar.mode = 'survival'; ar.wave = 1; ar.maxW = 9999; launchArena(); }
 
     function launchArena() {
-      document.getElementById('screen-lobby').classList.add('hidden');
+      showOnlyScreen('screen-arena');
       document.getElementById('modal-pause').classList.add('hidden');
       document.getElementById('modal-result').classList.add('hidden');
-      document.getElementById('screen-arena').classList.remove('hidden');
       const c = document.getElementById('arena-canvas'); c.width = window.innerWidth; c.height = window.innerHeight;
       const w = WEAPONS.find(x => x.id === state.equipped_weapon) || WEAPONS[0], wl = state.weapon_levels[w.id] || 1;
       const mhp = 130 + wl * 15 + state.campaign_cleared * 6;
@@ -658,7 +818,9 @@
     function arenaLoop() {
       if (!ar.active) return;
       if (ar.paused) { requestAnimationFrame(arenaLoop); return; }
-      const c = document.getElementById('arena-canvas'), ctx = c.getContext('2d'), W = c.width, H = c.height, fy = H * 0.8, p = ar.p;
+      const c = document.getElementById('arena-canvas');
+      if (c.width !== window.innerWidth || c.height !== window.innerHeight) { c.width = window.innerWidth; c.height = window.innerHeight; }
+      const ctx = c.getContext('2d'), W = c.width, H = c.height, fy = H * 0.8, p = ar.p;
       p.y = fy;
       let mx = joy.x; if (keys['ArrowLeft'] || keys['KeyA']) mx = -1; if (keys['ArrowRight'] || keys['KeyD']) mx = 1;
       if (p.dash > 0) p.dash--; else if (Math.abs(mx) > 0.15) { p.vx = mx * 5.2; p.dir = mx > 0 ? 1 : -1; } else p.vx *= 0.78;
@@ -707,14 +869,14 @@
       ctx.fillStyle = '#0f172a'; ctx.fillRect(0, fy, W, H - fy);
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(W, fy); ctx.stroke();
 
-      ar.stains.forEach(s => { ctx.fillStyle = s.color; ctx.beginPath(); ctx.ellipse(s.x, s.y, s.rx, 3.5, 0, 0, Math.PI * 2); ctx.fill(); });
+      ar.stains.forEach(s => { ctx.fillStyle = s.color; ctx.beginPath(); ctx.ellipse(s.x, fy + 2, s.rx, 3.5, 0, 0, Math.PI * 2); ctx.fill(); });
       const skin = SKINS.find(s => s.id === state.equipped_skin) || SKINS[0];
       drawFighter(ctx, p.x, p.y, p.dir, '#05070c', skin.color, p.w.id, p.wl, 0, p.atk > 0 ? Math.sin((20 - p.atk) * 0.32) * 2 : 0, false);
       ar.ens.forEach(e => drawFighter(ctx, e.x, e.y, e.dir, e.boss ? '#450a0a' : '#1e1b4b', '#ef4444', e.w.id, e.boss ? 4 : 1, 0, e.atk > 0 ? Math.sin((16 - e.atk) * 0.38) * 2 : 0, e.boss));
       ar.projs.forEach(pr => { ctx.fillStyle = pr.color; ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.fill(); });
       for (let i = ar.parts.length - 1; i >= 0; i--) {
         const pt = ar.parts[i]; pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.35; pt.life--;
-        if (pt.y >= pt.fy) { ar.stains.push({ x: pt.x, y: pt.fy, rx: 12, color: pt.color }); if (ar.stains.length > 80) ar.stains.shift(); ar.parts.splice(i, 1); continue; }
+        if (pt.y >= fy + 2) { ar.stains.push({ x: pt.x, rx: 12, color: pt.color }); if (ar.stains.length > 80) ar.stains.shift(); ar.parts.splice(i, 1); continue; }
         ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
       }
       if (ar.bFlash > 0) { ar.bFlash--; ctx.strokeStyle = `rgba(0,240,255,${ar.bFlash / 20})`; ctx.lineWidth = 16; ctx.strokeRect(0, 0, W, H); }
